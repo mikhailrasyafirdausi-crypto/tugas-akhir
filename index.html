@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Sport - Dunia Olahraga</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #222;
+}
+
+.wrapper {
+    width: 90%;
+    max-width: 1001px;
+    margin: auto;
+}
+
+/* NAVBAR */
+nav {
+    width: 100%;
+    background: #172554;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-wrapper {
+    width: 90%;
+    max-width: 1001px;
+    min-height: 80px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+    font-size: 30px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: white;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.menu ul li a {
+    color: white;
+    font-weight: bold;
+    padding: 0 12px;
+    line-height: 80px;
+}
+
+.menu ul li a:hover {
+    color: #93c5fd;
+}
+
+/* BANNER */
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 0;
+}
+
+.kolom {
+    flex: 1;
+}
+
+.kolom h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #1d4ed8;
+    line-height: 50px;
+}
+
+.deskripsi {
+    font-size: 16px;
+    color: #555;
+    line-height: 25px;
+    text-align: justify;
+    margin-bottom: 10px;
+}
+
+.gambar {
+    width: 480px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 10px 20px rgba(29,78,216,0.3);
+    transition: 0.3s;
+}
+
+.gambar:hover {
+    transform: translateY(-5px);
+}
+
+.tombol {
+    display: inline-block;
+    background: #2563eb;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 10px 15px;
+    color: white;
+    font-weight: bold;
+}
+
+/* JENIS OLAHRAGA */
+.katalog {
+    border-top: 1px solid #aaa;
+    padding: 40px 0 60px;
+}
+
+.judul-menu {
+    text-align: center;
+    color: #1d4ed8;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: #dbeafe;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin: 12px 0 8px;
+    color: #172554;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 19px;
+    color: #555;
+}
+
+/* JADWAL OLAHRAGA */
+.book-table {
+    padding: 40px 0 60px;
+    border-top: 1px solid #aaa;
+}
+
+.book-title {
+    font-size: 32px;
+    color: #1d4ed8;
+    margin-bottom: 25px;
+}
+
+.book-container {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.book-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.book-form input,
+.book-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.book-form button {
+    width: 150px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.book-form button:hover {
+    background: #172554;
+}
+
+.book-maps {
+    flex: 1;
+    min-height: 330px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.book-maps iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    border: 0;
+}
+
+/* TIPS OLAHRAGA */
+.tips {
+    padding: 40px 0 60px;
+    border-top: 1px solid #eee;
+}
+
+.tips h2 {
+    text-align: center;
+    color: #1d4ed8;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.tips p {
+    font-size: 15px;
+    line-height: 26px;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+/* TESTIMONI */
+.testimonial-section {
+    padding: 50px 0 60px;
+    border-top: 1px solid #eee;
+}
+
+.testimonial-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #1d4ed8;
+}
+
+.testimonial-container {
+    display: flex;
+    gap: 25px;
+}
+
+.testimonial-card {
+    flex: 1;
+    background: #172554;
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.testimonial-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.testimonial-card span {
+    font-size: 12px;
+    color: #93c5fd;
+}
+
+/* FOOTER */
+footer {
+    background: #101c3a;
+    color: white;
+    padding: 40px 0 20px;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1001px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.footer-box h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    font-size: 13px;
+    line-height: 23px;
+    color: #ddd;
+}
+
+.copyright {
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    color: #ccc;
+    font-size: 13px;
+}
+
+/* RESPONSIVE HP */
+@media screen and (max-width: 768px) {
+
+    .nav-wrapper {
+        width: 95%;
+        min-height: 65px;
+    }
+
+    .logo a {
+        font-size: 21px;
+    }
+
+    .menu ul li a {
+        font-size: 10px;
+        padding: 0 5px;
+        line-height: 65px;
+    }
+
+    .banner {
+        flex-direction: column;
+        padding: 35px 0;
+    }
+
+    .kolom {
+        width: 100%;
+    }
+
+    .kolom h2 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    .gambar {
+        width: 100%;
+        height: auto;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .book-container {
+        flex-direction: column;
+    }
+
+    .testimonial-container {
+        flex-direction: column;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-wrapper">
+
+        <div class="logo">
+            <a href="#">ClubSport</a>
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#menu">Olahraga</a></li>
+                <li><a href="#booking">Jadwal</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- BANNER -->
+<section class="wrapper banner" id="beranda">
+
+    <div class="kolom">
+
+        <h2>Mari Hidup Aktif dan Sehat!</h2>
+
+        <p class="deskripsi">
+            Olahraga merupakan aktivitas fisik yang sangat
+            penting untuk menjaga kesehatan dan kebugaran
+            tubuh. Dengan berolahraga secara rutin, tubuh
+            menjadi lebih kuat dan bugar.
+        </p>
+
+        <p class="deskripsi">
+            Jagat Sport hadir untuk memberikan informasi
+            mengenai berbagai jenis olahraga, manfaat
+            olahraga, serta tips menjaga kebugaran tubuh
+            dalam kehidupan sehari-hari.
+        </p>
+
+        <a href="#menu" class="tombol">
+            Jelajahi Olahraga
+        </a>
+
+    </div>
+
+    <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
+        class="gambar"
+        alt="Tempat olahraga">
+
+</section>
+
+<!-- JENIS OLAHRAGA -->
+<section class="wrapper katalog" id="menu">
+
+    <h1 class="judul-menu">Jenis-Jenis Olahraga</h1>
+
+    <div class="menu-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600"
+            alt="Lari">
+
+            <h3>Lari</h3>
+
+            <p>
+                Lari merupakan olahraga sederhana
+                yang membantu meningkatkan daya tahan
+                tubuh dan kesehatan jantung.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600"
+            alt="Sepak Bola">
+
+            <h3>Sepak Bola</h3>
+
+            <p>
+                Sepak bola merupakan olahraga tim
+                yang melatih kerja sama, kecepatan,
+                dan keterampilan bermain.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600"
+            alt="Basket">
+
+            <h3>Bola Basket</h3>
+
+            <p>
+                Basket adalah olahraga beregu yang
+                melatih koordinasi, kelincahan,
+                dan kekuatan tubuh.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?w=600"
+            alt="Voli">
+
+            <h3>Bola Voli</h3>
+
+            <p>
+                Bola voli merupakan olahraga tim
+                yang membutuhkan kerja sama,
+                konsentrasi, dan ketangkasan.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
+            alt="Fitness">
+
+            <h3>Fitness</h3>
+
+            <p>
+                Fitness merupakan aktivitas latihan
+                fisik untuk meningkatkan kebugaran
+                dan kekuatan tubuh.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600"
+            alt="Yoga">
+
+            <h3>Yoga</h3>
+
+            <p>
+                Yoga membantu melatih keseimbangan,
+                kelenturan, pernapasan, dan
+                ketenangan pikiran.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JADWAL OLAHRAGA -->
+<section class="wrapper book-table" id="booking">
+
+    <h1 class="book-title">Jadwal Aktivitas Olahraga</h1>
+
+    <div class="book-container">
+
+        <form class="book-form"
+        onsubmit="alert('Terima kasih! Jadwal olahraga berhasil dibuat.'); return false;">
+
+            <input type="text"
+            placeholder="Nama Anda"
+            required>
+
+            <select required>
+                <option value="">Pilih Olahraga</option>
+                <option>Lari</option>
+                <option>Sepak Bola</option>
+                <option>Bola Basket</option>
+                <option>Bola Voli</option>
+                <option>Fitness</option>
+                <option>Yoga</option>
+            </select>
+
+            <input type="date" required>
+
+            <input type="time" required>
+
+            <button type="submit">BUAT JADWAL</button>
+
+        </form>
+
+        <div class="book-maps">
+
+            <iframe
+                src="https://maps.google.com/maps?q=Alun%20Alun%20Mojokerto&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIPS OLAHRAGA -->
+<section class="wrapper tips" id="tips">
+
+    <h2>Tips Menjaga Kebugaran Tubuh</h2>
+
+    <p>
+        1. Lakukan olahraga secara rutin agar tubuh
+        tetap aktif dan sehat.
+    </p>
+
+    <p>
+        2. Lakukan pemanasan sebelum berolahraga
+        untuk mempersiapkan tubuh.
+    </p>
+
+    <p>
+        3. Konsumsi makanan bergizi untuk memenuhi
+        kebutuhan energi dan nutrisi tubuh.
+    </p>
+
+    <p>
+        4. Minum air putih yang cukup untuk menjaga
+        kebutuhan cairan tubuh.
+    </p>
+
+    <p>
+        5. Istirahat yang cukup setelah melakukan
+        aktivitas olahraga.
+    </p>
+
+</section>
+
+<!-- TESTIMONI -->
+<section class="wrapper testimonial-section" id="rekanan">
+
+    <h2 class="testimonial-title">
+        Pendapat Pengunjung
+    </h2>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+
+            <p>
+                Website Jagat Sport memberikan banyak
+                informasi bermanfaat tentang olahraga.
+                Saya menjadi lebih memahami pentingnya
+                aktivitas fisik untuk kesehatan.
+            </p>
+
+            <h3>Abi darin</h3>
+
+            <span>Pengunjung</span>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <p>
+                Informasi yang diberikan sangat mudah
+                dipahami. Saya mendapatkan banyak
+                pengetahuan baru tentang berbagai
+                jenis olahraga dan manfaatnya.
+            </p>
+
+            <h3>Siti Ananda</h3>
+
+            <span>Pengunjung</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h3>Hubungi Kami</h3>
+
+            <p>Lokasi: Mojokerto</p>
+            <p>Telepon: 085732544510</p>
+            <p>Email:clubsport@gmail.com</p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Jagat Sport</h3>
+
+            <p>
+                Website edukasi olahraga yang
+                mengajak masyarakat menerapkan
+                gaya hidup aktif dan sehat.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Jam Pelayanan</h3>
+
+            <p>Senin - Jumat</p>
+            <p>08.00 - 16.00 WIB</p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 All Rights Reserved By Club Sport
+
+    </div>
+
+</footer>
+
+</body>
+</html>
